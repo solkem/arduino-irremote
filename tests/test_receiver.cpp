@@ -26,5 +26,22 @@ int main(){
  send(77,5,250);Receiver::check();assert(Receiver::pressed(Num1)&&Receiver::address()==5);
  Receiver::begin(3);assert(active_pin==3);send(16);Receiver::check();assert(Receiver::pressed(Num1));
  Receiver::begin(4);assert(active_pin==-1);send(16);Receiver::check();assert(!Receiver::received());
+ // Automatic API: no Check remote required, even with multiple predicates.
+ Receiver::begin(2);
+ assert(!Receiver::autoReceived() && Receiver::autoCommand()==-1);
+ send(12);assert(!Receiver::autoPressed(Num1));assert(Receiver::autoPressed(Num0));
+ assert(!Receiver::autoPressed(Num0));assert(!Receiver::autoReceived());
+ assert(Receiver::autoCommand()==12 && Receiver::autoAddress()==0);
+ send(16);assert(!Receiver::autoPressed(Num0));assert(Receiver::autoPressed(Num1));
+ send(16);assert(Receiver::autoPressed(Num1)); // second physical press
+ send(0);assert(Receiver::autoReceived());assert(Receiver::autoCommand()==0);
+ assert(!Receiver::autoReceived());
+ send(16);fake_time+=300001;assert(!Receiver::autoPressed(Num1));
+ assert(Receiver::autoAddress()==-1);
+ Receiver::mapButton(Num1,77);send(77);assert(Receiver::autoPressed(Num1));
+ Receiver::filterAddress(5);send(77);assert(!Receiver::autoReceived());
+ send(77,5,250);assert(Receiver::autoPressed(Num1));assert(Receiver::autoAddress()==5);
+ Receiver::begin(3);send(12);send(16);assert(!Receiver::autoPressed(Num0));
+ assert(Receiver::autoPressed(Num1));
  std::cout<<"PASS: simulated Arduino adapter, initialization, check/reset, non-consuming predicates, latest-wins, expiry, remap, address filter, pin switch, invalid pin\n";
 }

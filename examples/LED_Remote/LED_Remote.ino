@@ -7,7 +7,6 @@ void setup() {
   digitalWrite(6, LOW);
 }
 void loop() {
-  solkem::Receiver::check();
-  if (solkem::Receiver::pressed(solkem::Num1)) digitalWrite(6, HIGH);
-  if (solkem::Receiver::pressed(solkem::Num0)) digitalWrite(6, LOW);
+  if (solkem::Receiver::autoPressed(solkem::Num1)) digitalWrite(6, HIGH);
+  if (solkem::Receiver::autoPressed(solkem::Num0)) digitalWrite(6, LOW);
 }

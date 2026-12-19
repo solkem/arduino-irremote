@@ -2,7 +2,7 @@
   "format": "SolKem Robotics builder-entry reference; NOT a native mBlock import manifest",
   "id": "solkem_robotics_ir",
   "name": "SolKem Robotics - IR Remote",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "device": "arduino_uno",
   "language": "Arduino C",
   "platforms": [
@@ -47,17 +47,6 @@
       "upload_transcode": {
         "include": "\"src/SolKemIR.h\"",
         "code": "solkem::Receiver::begin(/*{PIN}*/);"
-      }
-    },
-    {
-      "opcode": "solkem_check",
-      "label": "Check remote",
-      "shape": "command",
-      "category": "SolKem Remote",
-      "parameters": [],
-      "upload_transcode": {
-        "include": "\"src/SolKemIR.h\"",
-        "code": "solkem::Receiver::check();"
       }
     },
     {
@@ -160,7 +149,7 @@
       ],
       "upload_transcode": {
         "include": "\"src/SolKemIR.h\"",
-        "code": "solkem::Receiver::pressed(/*{KEY}*/)"
+        "code": "solkem::Receiver::autoPressed(/*{KEY}*/)"
       }
     },
     {
@@ -171,7 +160,7 @@
       "parameters": [],
       "upload_transcode": {
         "include": "\"src/SolKemIR.h\"",
-        "code": "solkem::Receiver::received()"
+        "code": "solkem::Receiver::autoReceived()"
       }
     },
     {
@@ -182,7 +171,7 @@
       "parameters": [],
       "upload_transcode": {
         "include": "\"src/SolKemIR.h\"",
-        "code": "solkem::Receiver::command()"
+        "code": "solkem::Receiver::autoCommand()"
       }
     },
     {
@@ -193,7 +182,7 @@
       "parameters": [],
       "upload_transcode": {
         "include": "\"src/SolKemIR.h\"",
-        "code": "solkem::Receiver::address()"
+        "code": "solkem::Receiver::autoAddress()"
       }
     },
     {

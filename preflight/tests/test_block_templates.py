@@ -8,7 +8,7 @@ assert manifest['id']=='solkem_robotics_ir'
 assert manifest['source']=='src/SolKemIR.h'
 assert manifest['device']=='arduino_uno'
 blocks={x['opcode']:x for x in manifest['blocks']}
-assert len(blocks)==len(manifest['blocks'])==8
+assert len(blocks)==len(manifest['blocks'])==7
 assert {x['category'] for x in blocks.values()}<= {x['name'] for x in manifest['categories']}
 def render(name,**params):
  block=blocks['solkem_'+name]
@@ -51,22 +51,23 @@ void send(uint8_t c,uint8_t a=0,uint8_t b=255){
  edge(560,true);
 }
 void all_templates_compile(){''',*cases,'}', 'int main(){']
- lines.extend([render('begin',PIN=2),render('check'),f"assert(!{render('received')});"])
+ lines.extend([render('begin',PIN=2),f"assert(!{render('received')});"])
  for k,cmd in enumerate(cmds):
-  lines += [f'send({cmd});',render('check'),f"assert({render('received')});",
-  f"assert({render('command')}=={cmd});",f"assert({render('address')}==0);"]
+  lines += [f'send({cmd});',f"assert({render('command')}=={cmd});",f"assert({render('address')}==0);"]
   for other in range(21):
-   lines.append('assert('+('' if k==other else '!')+render('pressed',KEY=other)+');')
-  lines += [render('check'),f"assert(!{render('received')});"]
- lines.extend([render('remap',KEY=1,COMMAND=77),'send(77);',render('check'),f"assert({render('pressed',KEY=1)});",
- render('filter',ADDRESS=5),'send(77);',render('check'),f"assert(!{render('received')});",
- 'send(77,5,250);',render('check'),f"assert({render('pressed',KEY=1)} && {render('address')}==5);",
- render('begin',PIN=3),'assert(active_pin==3);','send(16);',render('check'),f"assert({render('pressed',KEY=1)});",
- 'fake_time=0xffffef00U;send(16);fake_time+=300000; ',render('check'),f"assert({render('received')});",
- 'send(16);fake_time+=300001;',render('check'),f"assert(!{render('received')});",
- 'std::cout<<"PASS: 21 button mappings, 441 true/false comparisons, 2 receiver pins, diagnostic/remap/filter, age boundary and wraparound.\\n";','}'])
+   if other != k: lines.append('assert(!'+render('pressed',KEY=other)+');')
+  lines += [f"assert({render('pressed',KEY=k)});",f"assert(!{render('pressed',KEY=k)});",
+            f"assert(!{render('received')});",f"assert({render('command')}=={cmd});"]
+  lines += [f'send({cmd});',f"assert({render('received')});",f"assert(!{render('received')});"]
+ lines.extend([render('remap',KEY=1,COMMAND=77),'send(77);',f"assert({render('pressed',KEY=1)});",
+ render('filter',ADDRESS=5),'send(77);',f"assert(!{render('received')});",
+ 'send(77,5,250);',f"assert({render('pressed',KEY=1)} && {render('address')}==5);",
+ render('begin',PIN=3),'assert(active_pin==3);','send(16);',f"assert({render('pressed',KEY=1)});",
+ 'fake_time=0xffffef00U;send(16);fake_time+=300000; ',f"assert({render('received')});",
+ 'send(16);fake_time+=300001;',f"assert(!{render('received')});",
+ 'std::cout<<"PASS: all 21 automatic button mappings, nonmatching checks preserve event, matching check consumes once, any-signal, diagnostics, remap, filter, pins, expiry and wraparound.\\n";','}'])
  f.write_text('\n'.join(lines))
  exe=Path(folder)/'generated'
  subprocess.run(['g++','-std=c++11','-Wall','-Wextra','-Werror','-O2','-I'+str(root/'src'),'-I'+str(root/'tests/mock'),str(f),'-o',str(exe)],check=True)
- print(f'PASS: all 8 block templates; {len(cases)} template/parameter combinations compiled against Arduino mock.',flush=True)
+ print(f'PASS: all 7 block templates; {len(cases)} template/parameter combinations compiled against Arduino mock.',flush=True)
  subprocess.run([str(exe)],check=True)

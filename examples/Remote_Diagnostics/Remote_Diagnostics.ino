@@ -6,9 +6,8 @@ void setup() {
   solkem::Receiver::begin(2);
 }
 void loop() {
-  solkem::Receiver::check();
-  if (solkem::Receiver::received()) {
-    Serial.print("Address: "); Serial.print(solkem::Receiver::address());
-    Serial.print("  Command: "); Serial.println(solkem::Receiver::command());
+  if (solkem::Receiver::autoReceived()) {
+    Serial.print("Address: "); Serial.print(solkem::Receiver::autoAddress());
+    Serial.print("  Command: "); Serial.println(solkem::Receiver::autoCommand());
   }
 }

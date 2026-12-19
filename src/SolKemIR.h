@@ -86,6 +86,7 @@ class Receiver {
   Decoder decoder_;
   uint8_t pin_;
   volatile bool pending_;
+  volatile bool haveFrame_;
   volatile uint8_t pendingCommand_;
   volatile uint16_t pendingAddress_;
   volatile uint32_t pendingTime_;
@@ -96,7 +97,7 @@ class Receiver {
   bool filter_;
   uint16_t filterAddress_;
   static Receiver &instance() { static Receiver r; return r; }
-  Receiver():pin_(255),pending_(false),pendingCommand_(0),pendingAddress_(0),pendingTime_(0),
+  Receiver():pin_(255),pending_(false),haveFrame_(false),pendingCommand_(0),pendingAddress_(0),pendingTime_(0),
              current_(false),command_(-1),address_(-1),filter_(false),filterAddress_(0) {
     for(uint8_t i=0;i<ButtonCount;++i) map_[i]=defaultCommand(i);
   }
@@ -107,7 +108,7 @@ class Receiver {
     if(r.decoder_.edge(now,digitalRead(r.pin_)!=LOW,f)) {
       if(!r.filter_ || f.address==r.filterAddress_) {
         r.pendingCommand_=f.command; r.pendingAddress_=f.address;
-        r.pendingTime_=now; r.pending_=true;
+        r.pendingTime_=now; r.pending_=true; r.haveFrame_=true;
       }
     }
   }
@@ -116,7 +117,7 @@ public:
     Receiver &r=instance();
     uint8_t s=SREG; cli();
     if(r.pin_!=255) detachInterrupt(digitalPinToInterrupt(r.pin_));
-    r.pin_=255; r.pending_=false; r.current_=false; r.command_=-1; r.address_=-1;
+    r.pin_=255; r.pending_=false; r.haveFrame_=false; r.current_=false; r.command_=-1; r.address_=-1;
     r.decoder_.reset(); r.filter_=false;
     for(uint8_t i=0;i<ButtonCount;++i) r.map_[i]=defaultCommand(i);
     if(pin==2 || pin==3) {
@@ -126,6 +127,46 @@ public:
     }
     SREG=s;
   }
+  // Automatic word-block API: one matching condition consumes a fresh frame.
+  // Nonmatching conditions do not consume it; numeric reporters can still read it.
+  static bool autoPressed(int key) {
+    Receiver &r=instance();
+    uint8_t s=SREG; cli();
+    const bool match=key>=0 && key<ButtonCount && freshFrame(r) &&
+      r.pending_ && r.pendingCommand_==r.map_[key];
+    if(match) r.pending_=false;
+    SREG=s; return match;
+  }
+  static bool autoReceived() {
+    Receiver &r=instance();
+    uint8_t s=SREG; cli();
+    const bool match=freshFrame(r) && r.pending_;
+    if(match) r.pending_=false;
+    SREG=s; return match;
+  }
+  static int autoCommand() {
+    Receiver &r=instance();
+    uint8_t s=SREG; cli();
+    const int value=freshFrame(r) ? int(r.pendingCommand_) : -1;
+    SREG=s; return value;
+  }
+  static long autoAddress() {
+    Receiver &r=instance();
+    uint8_t s=SREG; cli();
+    const long value=freshFrame(r) ? long(r.pendingAddress_) : -1L;
+    SREG=s; return value;
+  }
+private:
+  // Caller must have interrupts disabled. Clear stale frames so they cannot
+  // revive at the next micros() wrap while the program continues polling.
+  static bool freshFrame(Receiver &r) {
+    if(r.haveFrame_ && uint32_t(micros()-r.pendingTime_)>300000UL) {
+      r.haveFrame_=false; r.pending_=false;
+    }
+    return r.haveFrame_;
+  }
+public:
+  // Legacy 0.1 API retained for existing Arduino sketches.
   static void check() {
     Receiver &r=instance();
     // Latest completed frame wins. Discard stale frames after long student delays.
@@ -151,7 +192,7 @@ public:
     if(address < 0 || address > 65535L) return;
     Receiver &r=instance(); uint8_t s=SREG; cli();
     r.filterAddress_=uint16_t(address); r.filter_=true;
-    r.pending_=false; r.current_=false; r.command_=-1; r.address_=-1;
+    r.pending_=false; r.haveFrame_=false; r.current_=false; r.command_=-1; r.address_=-1;
     SREG=s;
   }
 };
