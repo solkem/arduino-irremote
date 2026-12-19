@@ -1,0 +1,18 @@
+name: Host verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sketch header copies
+        run: |
+          cmp src/SolKemIR.h examples/LED_Remote/SolKemIR.h
+          cmp src/SolKemIR.h examples/Remote_Diagnostics/SolKemIR.h
+      - name: Run preflight tests
+        run: bash preflight/run_preflight.sh

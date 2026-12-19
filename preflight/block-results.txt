@@ -1,0 +1,2 @@
+PASS: all 8 block templates; 49 template/parameter combinations compiled against Arduino mock.
+PASS: 21 button mappings, 441 true/false comparisons, 2 receiver pins, diagnostic/remap/filter, age boundary and wraparound.

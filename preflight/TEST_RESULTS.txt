@@ -1,0 +1,9 @@
+PASS: 256 commands, short repeat suppression, extended address, invalid complement, timing tolerance, malformed recovery, timestamp wrap, unique 21-key map
+PASS: simulated Arduino adapter, initialization, check/reset, non-consuming predicates, latest-wins, expiry, remap, address filter, pin switch, invalid pin
+PASS: 16777216 valid address/command frames, exhaustive 65,536 x 256; repeated 32-bit micros wraparound
+PASS: 65,536 command/complement combinations; 65,280 invalid rejected
+PASS: 64 combined timing-boundary cases
+PASS: 100,000 seeded randomized per-edge timing frames
+PASS: 32 interrupted-frame recovery tests; 100,000 short repeat frames rejected
+PASS: all 8 block templates; 49 template/parameter combinations compiled against Arduino mock.
+PASS: 21 button mappings, 441 true/false comparisons, 2 receiver pins, diagnostic/remap/filter, age boundary and wraparound.

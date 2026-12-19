@@ -1,0 +1,2 @@
+PASS: 256 commands, short repeat suppression, extended address, invalid complement, timing tolerance, malformed recovery, timestamp wrap, unique 21-key map
+PASS: simulated Arduino adapter, initialization, check/reset, non-consuming predicates, latest-wins, expiry, remap, address filter, pin switch, invalid pin

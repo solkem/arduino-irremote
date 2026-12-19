@@ -1,0 +1,434 @@
+{
+  "format": "SolKem Robotics builder-entry reference; NOT a native mBlock import manifest",
+  "id": "solkem_robotics_ir",
+  "name": "SolKem Robotics - IR Remote",
+  "version": "0.1.0",
+  "device": "arduino_uno",
+  "language": "Arduino C",
+  "platforms": [
+    "Web",
+    "PC"
+  ],
+  "mode": "Upload",
+  "source": "src/SolKemIR.h",
+  "categories": [
+    {
+      "name": "SolKem Remote",
+      "color": "#348A62"
+    },
+    {
+      "name": "Remote Tools",
+      "color": "#537A82"
+    }
+  ],
+  "blocks": [
+    {
+      "opcode": "solkem_begin",
+      "label": "Connect remote receiver to pin [PIN]",
+      "shape": "command",
+      "category": "SolKem Remote",
+      "parameters": [
+        {
+          "name": "PIN",
+          "type": "dropdown",
+          "default": 2,
+          "options": [
+            {
+              "label": "2",
+              "value": 2
+            },
+            {
+              "label": "3",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "upload_transcode": {
+        "include": "\"src/SolKemIR.h\"",
+        "code": "solkem::Receiver::begin(/*{PIN}*/);"
+      }
+    },
+    {
+      "opcode": "solkem_check",
+      "label": "Check remote",
+      "shape": "command",
+      "category": "SolKem Remote",
+      "parameters": [],
+      "upload_transcode": {
+        "include": "\"src/SolKemIR.h\"",
+        "code": "solkem::Receiver::check();"
+      }
+    },
+    {
+      "opcode": "solkem_pressed",
+      "label": "Remote button [KEY] pressed?",
+      "shape": "boolean",
+      "category": "SolKem Remote",
+      "parameters": [
+        {
+          "name": "KEY",
+          "type": "dropdown",
+          "default": 1,
+          "options": [
+            {
+              "label": "0",
+              "value": 0
+            },
+            {
+              "label": "1",
+              "value": 1
+            },
+            {
+              "label": "2",
+              "value": 2
+            },
+            {
+              "label": "3",
+              "value": 3
+            },
+            {
+              "label": "4",
+              "value": 4
+            },
+            {
+              "label": "5",
+              "value": 5
+            },
+            {
+              "label": "6",
+              "value": 6
+            },
+            {
+              "label": "7",
+              "value": 7
+            },
+            {
+              "label": "8",
+              "value": 8
+            },
+            {
+              "label": "9",
+              "value": 9
+            },
+            {
+              "label": "Power",
+              "value": 10
+            },
+            {
+              "label": "VOL+",
+              "value": 11
+            },
+            {
+              "label": "FUNC/STOP",
+              "value": 12
+            },
+            {
+              "label": "Previous",
+              "value": 13
+            },
+            {
+              "label": "Play/Pause",
+              "value": 14
+            },
+            {
+              "label": "Next",
+              "value": 15
+            },
+            {
+              "label": "Down",
+              "value": 16
+            },
+            {
+              "label": "VOL-",
+              "value": 17
+            },
+            {
+              "label": "Up",
+              "value": 18
+            },
+            {
+              "label": "EQ",
+              "value": 19
+            },
+            {
+              "label": "ST/REPT",
+              "value": 20
+            }
+          ]
+        }
+      ],
+      "upload_transcode": {
+        "include": "\"src/SolKemIR.h\"",
+        "code": "solkem::Receiver::pressed(/*{KEY}*/)"
+      }
+    },
+    {
+      "opcode": "solkem_received",
+      "label": "Remote sent a signal?",
+      "shape": "boolean",
+      "category": "Remote Tools",
+      "parameters": [],
+      "upload_transcode": {
+        "include": "\"src/SolKemIR.h\"",
+        "code": "solkem::Receiver::received()"
+      }
+    },
+    {
+      "opcode": "solkem_command",
+      "label": "Received command number",
+      "shape": "number reporter",
+      "category": "Remote Tools",
+      "parameters": [],
+      "upload_transcode": {
+        "include": "\"src/SolKemIR.h\"",
+        "code": "solkem::Receiver::command()"
+      }
+    },
+    {
+      "opcode": "solkem_address",
+      "label": "Received remote address",
+      "shape": "number reporter",
+      "category": "Remote Tools",
+      "parameters": [],
+      "upload_transcode": {
+        "include": "\"src/SolKemIR.h\"",
+        "code": "solkem::Receiver::address()"
+      }
+    },
+    {
+      "opcode": "solkem_remap",
+      "label": "Set button [KEY] command to [COMMAND]",
+      "shape": "command",
+      "category": "Remote Tools",
+      "parameters": [
+        {
+          "name": "KEY",
+          "type": "dropdown",
+          "default": 1,
+          "options": [
+            {
+              "label": "0",
+              "value": 0
+            },
+            {
+              "label": "1",
+              "value": 1
+            },
+            {
+              "label": "2",
+              "value": 2
+            },
+            {
+              "label": "3",
+              "value": 3
+            },
+            {
+              "label": "4",
+              "value": 4
+            },
+            {
+              "label": "5",
+              "value": 5
+            },
+            {
+              "label": "6",
+              "value": 6
+            },
+            {
+              "label": "7",
+              "value": 7
+            },
+            {
+              "label": "8",
+              "value": 8
+            },
+            {
+              "label": "9",
+              "value": 9
+            },
+            {
+              "label": "Power",
+              "value": 10
+            },
+            {
+              "label": "VOL+",
+              "value": 11
+            },
+            {
+              "label": "FUNC/STOP",
+              "value": 12
+            },
+            {
+              "label": "Previous",
+              "value": 13
+            },
+            {
+              "label": "Play/Pause",
+              "value": 14
+            },
+            {
+              "label": "Next",
+              "value": 15
+            },
+            {
+              "label": "Down",
+              "value": 16
+            },
+            {
+              "label": "VOL-",
+              "value": 17
+            },
+            {
+              "label": "Up",
+              "value": 18
+            },
+            {
+              "label": "EQ",
+              "value": 19
+            },
+            {
+              "label": "ST/REPT",
+              "value": 20
+            }
+          ]
+        },
+        {
+          "name": "COMMAND",
+          "type": "number",
+          "default": 16
+        }
+      ],
+      "upload_transcode": {
+        "include": "\"src/SolKemIR.h\"",
+        "code": "solkem::Receiver::mapButton(/*{KEY}*/, /*{COMMAND}*/);"
+      }
+    },
+    {
+      "opcode": "solkem_filter",
+      "label": "Listen only to remote address [ADDRESS]",
+      "shape": "command",
+      "category": "Remote Tools",
+      "parameters": [
+        {
+          "name": "ADDRESS",
+          "type": "number",
+          "default": 0
+        }
+      ],
+      "upload_transcode": {
+        "include": "\"src/SolKemIR.h\"",
+        "code": "solkem::Receiver::filterAddress(/*{ADDRESS}*/);"
+      }
+    }
+  ],
+  "default_commands": [
+    {
+      "key": "0",
+      "menu_id": 0,
+      "command": 12
+    },
+    {
+      "key": "1",
+      "menu_id": 1,
+      "command": 16
+    },
+    {
+      "key": "2",
+      "menu_id": 2,
+      "command": 17
+    },
+    {
+      "key": "3",
+      "menu_id": 3,
+      "command": 18
+    },
+    {
+      "key": "4",
+      "menu_id": 4,
+      "command": 20
+    },
+    {
+      "key": "5",
+      "menu_id": 5,
+      "command": 21
+    },
+    {
+      "key": "6",
+      "menu_id": 6,
+      "command": 22
+    },
+    {
+      "key": "7",
+      "menu_id": 7,
+      "command": 24
+    },
+    {
+      "key": "8",
+      "menu_id": 8,
+      "command": 25
+    },
+    {
+      "key": "9",
+      "menu_id": 9,
+      "command": 26
+    },
+    {
+      "key": "Power",
+      "menu_id": 10,
+      "command": 0
+    },
+    {
+      "key": "VOL+",
+      "menu_id": 11,
+      "command": 1
+    },
+    {
+      "key": "FUNC/STOP",
+      "menu_id": 12,
+      "command": 2
+    },
+    {
+      "key": "Previous",
+      "menu_id": 13,
+      "command": 4
+    },
+    {
+      "key": "Play/Pause",
+      "menu_id": 14,
+      "command": 5
+    },
+    {
+      "key": "Next",
+      "menu_id": 15,
+      "command": 6
+    },
+    {
+      "key": "Down",
+      "menu_id": 16,
+      "command": 8
+    },
+    {
+      "key": "VOL-",
+      "menu_id": 17,
+      "command": 9
+    },
+    {
+      "key": "Up",
+      "menu_id": 18,
+      "command": 10
+    },
+    {
+      "key": "EQ",
+      "menu_id": 19,
+      "command": 13
+    },
+    {
+      "key": "ST/REPT",
+      "menu_id": 20,
+      "command": 14
+    }
+  ],
+  "project_maintainer": "Solomon Kembo",
+  "license_status": "MIT"
+}

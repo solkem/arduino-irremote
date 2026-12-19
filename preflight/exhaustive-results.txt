@@ -1,0 +1,5 @@
+PASS: 16777216 valid address/command frames, exhaustive 65,536 x 256; repeated 32-bit micros wraparound
+PASS: 65,536 command/complement combinations; 65,280 invalid rejected
+PASS: 64 combined timing-boundary cases
+PASS: 100,000 seeded randomized per-edge timing frames
+PASS: 32 interrupted-frame recovery tests; 100,000 short repeat frames rejected
