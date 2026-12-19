@@ -36,10 +36,11 @@ The host suite checks 16,777,216 valid NEC address/command combinations, invalid
 - Host decoder, mocked receiver, and block-template tests: passed.
 - Arduino Uno target compilation: pending verified results.
 - Physical remote mapping, timing and peripheral coexistence: pending.
-- Native mBlock .mext export, actual mBlock code generation, and managed Chromebook upload: pending.
+- Native mBlock .mext export: complete; static package inspection passed ([verification record](preflight/NATIVE_EXPORT_VERIFICATION.md)).
+- Desktop import, actual mBlock code generation, and managed Chromebook upload: pending.
 - Makeblock extension catalog: not published.
 
-This repository contains source and builder instructions, not an installable mBlock extension. The documented default remote mapping must be validated on actual hardware.
+This repository contains source, builder instructions and a verification record for the native export. The installable binary is not yet publicly distributed. The documented default remote mapping must be validated on actual hardware.
 
 ## Contributing
 
